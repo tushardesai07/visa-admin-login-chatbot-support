@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # If the requested file or directory exists, serve it directly
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Otherwise, rewrite all other requests to index.html
+  # This enables frontend routing for paths like /login, /signup, /dashboard
+  RewriteRule ^(.*)$ /index.html [QSA,L]
+</IfModule>
